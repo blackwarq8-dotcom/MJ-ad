@@ -11,10 +11,12 @@ import { CampaignIcon } from './components/icons/CampaignIcon';
 import { PosterIcon } from './components/icons/PosterIcon';
 import { DownloadIcon } from './components/icons/DownloadIcon';
 import { CameraIcon } from './components/icons/CameraIcon';
+import { VideoStudio } from './components/VideoStudio';
 
 type AppMode = 'campaign' | 'poster' | 'photoshoot';
 
 const App: React.FC = () => {
+    const [workspace, setWorkspace] = useState<'video' | 'product'>('video');
     const [step, setStep] = useState<AppStep>(AppStep.Upload);
     const [mode, setMode] = useState<AppMode | null>(null);
     const [imageFile, setImageFile] = useState<ImageFile | null>(null);
@@ -198,14 +200,18 @@ const App: React.FC = () => {
                 <p className="text-slate-400 mt-2">AI-Powered Product Campaign Creator</p>
             </header>
 
-            <main className="w-full max-w-5xl mx-auto bg-slate-800/50 rounded-2xl shadow-2xl shadow-indigo-900/20 border border-slate-700 p-6 sm:p-10 transition-all duration-500 relative">
+            <nav className="flex gap-3 mb-6" aria-label="Workspace">
+                <button onClick={() => setWorkspace('video')} className={`px-5 py-3 rounded-xl ${workspace === 'video' ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-200'}`}>استوديو الفيديو</button>
+                <button onClick={() => setWorkspace('product')} className={`px-5 py-3 rounded-xl ${workspace === 'product' ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-200'}`}>إعلانات المنتجات</button>
+            </nav>
+            {workspace === 'video' ? <VideoStudio /> : <main className="w-full max-w-5xl mx-auto bg-slate-800/50 rounded-2xl shadow-2xl shadow-indigo-900/20 border border-slate-700 p-6 sm:p-10 transition-all duration-500 relative">
                 {step !== AppStep.Upload && <button onClick={handleReset} className="absolute top-6 left-6 text-slate-400 hover:text-white transition-colors text-sm">&larr; Start Over</button>}
                 <StepIndicator currentStep={currentStepIndex} steps={steps}/>
                 <div className="mt-10">
                     {isLoading ? <LoadingSpinner /> : renderStepContent()}
                     {error && <div className="mt-6 text-center text-red-400 bg-red-900/30 p-4 rounded-lg">{error}</div>}
                 </div>
-            </main>
+            </main>}
             <footer className="text-center mt-8 text-slate-500 text-sm">
                 <p>Powered by Google Gemini. Designed for modern advertising.</p>
             </footer>
