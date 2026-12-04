@@ -1,11 +1,8 @@
 import { GoogleGenAI, Type, Modality } from "@google/genai";
 import { ProductAnalysis, CampaignDetails, AdCreative, PosterDetails, GeneratedImage } from '../types';
 
-if (!process.env.API_KEY) {
-    throw new Error("API_KEY environment variable is not set.");
-}
-
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Delay configuration errors until a Gemini feature is actually used.
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'not-configured' });
 
 const productAnalysisSchema = {
     type: Type.OBJECT,
