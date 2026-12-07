@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { ReelBatch } from './ReelBatch';
 
 type Shot = { title: string; duration: number; action: string; camera: string; prompt: string };
 
@@ -64,6 +65,7 @@ export const VideoStudio: React.FC = () => {
       <p className="text-sm text-slate-400">الخطة الأولية قالب قابل للتعديل يُنشأ على جهازك، وليست سيناريو مولّدًا بالذكاء الاصطناعي.</p>
     </form>
     {shots.length > 0 && <section className="mt-10 text-right"><div className="flex flex-wrap gap-4 justify-between items-center"><h3 className="text-2xl font-bold">الستوري بورد النصي</h3><button onClick={() => copy(script)} className="px-4 py-2 rounded-lg bg-slate-700">نسخ الخطة</button></div><p className="text-slate-400 mt-2">أربع لقطات مقترحة؛ عدّل الوصف قبل الاستخدام. لم تُنشأ صور أو فيديو بعد.</p><div className="grid sm:grid-cols-2 gap-4 mt-5">{shots.map((shot, index) => <article key={index} className="rounded-xl bg-slate-900 border border-slate-700 p-5"><div className="text-indigo-300 font-semibold">{String(index + 1).padStart(2, '0')} / {shot.duration} ثوانٍ</div><h4 className="text-xl font-bold mt-2">{shot.title}</h4><p className="mt-3 text-slate-300">{shot.action}</p><p className="mt-2 text-sm text-slate-400">الكاميرا: {shot.camera}</p><label className="block mt-4 text-sm text-slate-400">أمر اللقطة<textarea dir="auto" rows={5} value={shot.prompt} onChange={e => setShots(current => current.map((s, i) => i === index ? {...s, prompt: e.target.value} : s))} className="block w-full mt-2 p-3 text-sm rounded-lg bg-slate-800 border border-slate-600 text-slate-100" /></label><button onClick={() => copy(shot.prompt)} className="mt-3 px-4 py-2 rounded-lg bg-slate-700">نسخ أمر اللقطة</button></article>)}</div><p role="status" className="text-emerald-300 mt-3">{copyStatus}</p></section>}
+    <ReelBatch />
     <section className="mt-10 border-t border-slate-700 pt-6 text-right"><h3 className="text-xl font-bold">إنتاج اللقطات والمونتاج</h3><p className="text-slate-400 mt-2 leading-7">يمكنك نسخ أوامر اللقطات إلى Flow، ثم تحرير النتائج في OpenMotion. الاتصال التلقائي والتصدير داخل هذه الصفحة لم يُفعّلا بعد.</p><div className="flex flex-wrap gap-3 mt-4"><a href="https://flow.google.com/" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-lg bg-slate-700">فتح Google Flow</a><a href="https://open-design.ai/motion/" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-lg bg-slate-700">فتح OpenMotion</a></div></section>
   </main>;
 };
